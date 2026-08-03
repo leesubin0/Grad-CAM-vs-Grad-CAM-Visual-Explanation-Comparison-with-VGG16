@@ -62,8 +62,7 @@ Pixel 단위의 정보를 활용해서 각 Feature Map의 중요도를 계산함
 - **PyTorch** 기반 구현
 - ImageNet으로 사전 학습된 **VGG16**을 Backbone 모델로 사용.
 
-**Grad-CAM과 Grad-CAM++ 모두 동일한 모델과 동일한 입력 이미지를 사용하여 Heatmap을 생성했고, 
-두 기법의 차이를 비교하는 데 초점을 맞춤. **
+Grad-CAM과 Grad-CAM++ 모두 동일한 모델과 동일한 입력 이미지를 사용하여 Heatmap을 생성했고, 두 기법의 차이를 비교하는 데 초점을 맞춤. 
 
 ## 개발 환경
 
@@ -305,14 +304,14 @@ cam = F.interpolate(
 Grad-CAM++도 똑같이 Feature Map과 Gradient를 저장하지만, 
 채널별 Weight를 계산하는 과정에서 차이가 있음.
 
-**Grad-CAM**은 하나의 Feature Map에 대해 **Gradient의 평균값 하나를 Weight**로 사용함.
+Grad-CAM은 하나의 Feature Map에 대해 **Gradient의 평균값 하나를 Weight**로 사용함.
 ```
 [Grad-CAM]
 Gradient 공간 평균
         ↓
 Feature Map마다 하나의 Weight
 ```
-이와 달리 **Grad-CAM++**는 **각 위치의 Gradient 정보를 이용해서 Pixel별 중요도 계수인 alpha를 계산**함.
+이와 달리 Grad-CAM++는 **각 위치의 Gradient 정보를 이용해서 Pixel별 중요도 계수인 alpha를 계산**함.
 
 ```
 [Grad-CAM++]
@@ -383,7 +382,7 @@ results/
         └── gradcamplusplus_overlay.jpg
 ```
 같은 모델, 같은 Target Layer, 같은 입력 이미지, 같은 예측 클래스를 사용했기 때문에 
-**두 Heatmap의 차이는 오직 Weight 계산 방식에서 발생한 것으로 볼 수 있음! **
+두 Heatmap의 차이는 오직 Weight 계산 방식에서 발생한 것으로 볼 수 있음! 
 
 ![](https://velog.velcdn.com/images/keepbini366/post/ae614188-53de-4e6e-b9b2-760f1da8211e/image.png)
 
@@ -433,7 +432,7 @@ Grad-CAM++가 객체 특징을 조금 더 세밀하게 표현하는 모습을 �
 
 Heatmap이 시각적으로 좋아 보이는 것만으로는 해당 설명이 실제 모델 판단을 잘 반영하는지 확인하기 어려움.
 
-이에 Grad-CAM++ 논문에서 사용한 `Faithfulness 기반 지표`를 참고해서** 두 기법을 정량적으로 비교**했음.
+이에 Grad-CAM++ 논문에서 사용한 `Faithfulness 기반 지표`를 참고해서 **두 기법을 정량적으로 비교**했음.
 
 평가에는 자동 선별된 이미지 중 50장을 사용했음.
 
@@ -605,10 +604,10 @@ Heatmap 값이 1에 가까운 영역은 원본에 가깝게 유지되고, 0에 �
 이번 프로젝트에서는 ImageNet으로 사전 학습된 VGG16을 기반으로 `Grad-CAM`과 `Grad-CAM++`를 직접 구현하고, 
 `COCO 2017 Validation image`에서 두 기법의 설명 결과를 비교했음.
 
-- **Grad-CAM**은 각 Feature Map의 Gradient를 평균해서 채널별로 하나의 Weight를 계산함. 
+- Grad-CAM은 각 Feature Map의 Gradient를 평균해서 채널별로 하나의 Weight를 계산함. 
 구현이 비교적 단순하고 Heatmap의 결과도 직관적이라는 장점이 있었음.
 
-- **Grad-CAM++**는 각 위치의 **Positive Gradient와 Pixel별 중요도 계수를 반영**해서 Weight를 계산함. 
+- Grad-CAM++는 각 위치의 **Positive Gradient와 Pixel별 중요도 계수를 반영**해서 Weight를 계산함. 
 => 일부 이미지에서 객체의 다양한 영역을 더 세밀하게 반영할 수 있었음.
 
 먼저 COCO 이미지 전체를 그대로 사용하는 대신, 
